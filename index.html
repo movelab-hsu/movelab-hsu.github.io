@@ -81,7 +81,7 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;font-weight:500;white-space:now
 <style>
 .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,44px);margin-top:44px}
 .areas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff;margin-bottom:18px}.areas .fit{object-fit:contain;border:1px solid var(--line)}
-.areas>li{container-type:inline-size}.areas li li{padding:7px 0;border-top:1px solid var(--line);font-size:clamp(13px,5.75cqi,15px)}.areas h4{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--link)}.areas h4+ul{margin-top:0}.areas ul{margin-top:12px}
+.ln{display:flex;gap:10px;margin-top:14px}.ln a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--link);color:#fff}.ln a:hover,.ln a:focus-visible{background:#f07a13}.areas>li{container-type:inline-size}.areas li li{padding:7px 0;border-top:1px solid var(--line);font-size:clamp(13px,5.75cqi,15px)}.areas h4{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--link)}.areas h4+ul{margin-top:0}.areas ul{margin-top:12px}
 .areas p{font-size:15px;color:var(--mute)}
 @media(max-width:1090px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.areas{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -205,7 +205,7 @@ nav a[aria-current]{font-weight:700;color:var(--blue);box-shadow:inset 0 -3px va
 
 <main class="view" id="people" hidden><section class="top"><div class="in"><h1 tabindex="-1">구성원</h1><p class="en">People</p><p class="ld">모빌리티 및 차량 전동화 연구실의 연구책임자와 졸업생을 소개합니다.</p></div></section>
 <section class="band"><div class="in bio">
-<div class="pi" style="display:block;margin:0"><img src="img/pi.jpg" width="422" height="554" alt="김동민 교수"><div class="nm">김동민 교수</div><p>Dong-Min Kim, Ph.D.</p><p>한성대학교 미래모빌리티학과 조교수, 학과장</p><p>MOVE Lab. 연구책임자</p><p><a data-m="dongmin">dongmin 골뱅이 hansung.ac.kr</a></p><p><a href="https://scholar.google.com/citations?user=U7lcKN4AAAAJ&amp;hl=ko">Google Scholar</a></p></div>
+<div class="pi" style="display:block;margin:0"><img src="img/pi.jpg" width="422" height="554" alt="김동민 교수"><div class="nm">김동민 교수</div><p>Dong-Min Kim, Ph.D.</p><p>한성대학교 미래모빌리티학과 조교수, 학과장</p><p>MOVE Lab. 연구책임자</p><p><a data-m="dongmin">dongmin 골뱅이 hansung.ac.kr</a></p><div class="ln"><a href="https://scholar.google.com/citations?user=U7lcKN4AAAAJ&amp;hl=ko" title="Google Scholar" aria-label="김동민 교수 Google Scholar"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 4L1.500 9.500L12 15l10.500-5.500Z" fill="currentColor"/><path d="M6 13.200V17c1.600 1.700 3.700 2.500 6 2.500s4.400-.8 6-2.500v-3.800l-6 3.200Z" fill="currentColor"/><path d="M21.500 10v6" stroke="currentColor" stroke-width="1.700" stroke-linecap="round"/></svg></a></div></div>
 <div class="cv">
 <h3>연구 관심 분야</h3><ul class="one"><li>전기기기의 다중물리 해석 및 설계</li><li>학습 기반 전기기기 해석 및 설계</li><li>미래 모빌리티 구동 시스템의 최적 설계</li><li>전력기기의 전자기 해석 및 설계</li><li>메카트로닉스 시스템 통합 최적화 (<a href="https://top.jbnu.ac.kr/msio/index.do">m-SIO 연구 그룹</a>)</li></ul>
 <h3>경력</h3><ul>
