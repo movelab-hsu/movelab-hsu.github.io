@@ -5,7 +5,11 @@ const pic=document.querySelector('.pic');if(!pic)return;
 const W=1774,H=887,TAU=Math.PI*2,cv=document.createElement('canvas'),c=cv.getContext('2d');if(!c)return;
 cv.width=W;cv.height=H;cv.setAttribute('aria-hidden','true');
 const base=pic.querySelector('img'),wind=new Image();
-const glow=(x,y,r,col,a,sx=1)=>{if(a<=.004)return;c.save();c.translate(x,y);c.scale(sx,1);const g=c.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,`rgba(${col},${a})`);g.addColorStop(.35,`rgba(${col},${a*.42})`);g.addColorStop(1,`rgba(${col},0)`);c.fillStyle=g;c.fillRect(-r,-r,2*r,2*r);c.restore()};
+// 빛 번짐은 색마다 한 번만 그려 두고 크기와 밝기만 바꿔 찍는다 (매번 새로 만들면 느리다)
+const SP={},sprite=col=>SP[col]||(SP[col]=(()=>{const k=document.createElement('canvas'),x=k.getContext('2d');k.width=k.height=128;const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${col},1)`);g.addColorStop(.35,`rgba(${col},.42)`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,128,128);return k})());
+const glow=(x,y,r,col,a,sx=1)=>{if(a<=.004)return;c.globalAlpha=Math.min(1,a);c.drawImage(sprite(col),x-r*sx,y-r,2*r*sx,2*r);c.globalAlpha=1};
+// 움직이는 곳만 다시 그린다: 차, 로봇
+const AREA=[[20,350,1160,450],[1180,195,350,590]];let plate=null;
 // 꺾은선 위의 점: 길이 비율 u(0~1)
 const track=P=>{const d=[0];for(let i=1;i<P.length;i++)d.push(d[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const T=d[d.length-1];
  return{T,at(u){u=Math.min(1,Math.max(0,u))*T;let i=1;while(i<d.length-1&&d[i]<u)i++;const k=(u-d[i-1])/(d[i]-d[i-1]);return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]}}};
@@ -30,7 +34,8 @@ const slots=(f,g,n,th,wd,dark,lite)=>{for(let i=0;i<n;i++){const p=((i/n*TAU+th)
 // 돌아가는 자기장: 밝은 띠 세 개가 돈다
 const field=(f,g,th,col,a)=>{for(let i=0;i<4;i++){const p0=((i/4*TAU+th)%TAU+TAU)%TAU;for(let k=-5;k<=5;k++){const p=p0+k*.07;if(p<=0.05||p>=Math.PI-.05)continue;c.fillStyle=`rgba(${col},${a*(1-Math.abs(k)/6)*Math.min(1,Math.sin(p)*2)})`;quad(f,g,p-.036,p+.036)}}};
 function draw(f){
- c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(base,0,0,W,H);
+ c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';
+ c.save();c.beginPath();AREA.forEach(a=>c.rect(...a));c.clip();AREA.forEach(([x,y,w,h])=>c.drawImage(plate,x,y,w,h,x,y,w,h));
  const th=f*1.8,pu=.5+.5*Math.sin(f*2.1);
  // 구동 모터: 권선이 돌고 축이 함께 돈다
  c.drawImage(wind,1005,480);
@@ -61,17 +66,19 @@ function draw(f){
  // 무릎 모터의 전류 불꽃
  if(kb>.12){const n=Math.floor(f*18);c.lineWidth=1.3;c.strokeStyle=`rgba(190,230,255,${Math.min(.9,kb*1.3)})`;for(let i=0;i<3;i++){let x=1374,y=553;c.beginPath();c.moveTo(x,y);for(let k=1;k<=6;k++){const r=Math.sin(n*12.9+i*78.2+k*37.7)*43758.5;x=1374+k*10.5;y=553+(i-1)*9*Math.sin(k/6*Math.PI)+((r-Math.floor(r))-.5)*13;c.lineTo(x,y)}c.stroke()}}
  glow(1419,741,28,'80,190,255',.10+.6*beat(.54));glow(1442,724,26,'80,190,255',.10+.6*beat(.54));
+ c.restore();
 }
 const ready=i=>i.complete&&i.naturalWidth?Promise.resolve():new Promise((ok,no)=>{i.onload=ok;i.onerror=no});
 wind.src='img/winding.webp';
 Promise.all([ready(base),ready(wind)]).then(()=>{
  let on=!matchMedia('(prefers-reduced-motion:reduce)').matches,vis=true,id=0,last=0,f=1.2;
- const tick=n=>{id=0;if(!on||!vis)return;if(n-last>30){f+=Math.min(n-last,90)/1000;last=n;draw(f)}id=requestAnimationFrame(tick)};
+ const tick=n=>{id=0;if(!on||!vis)return;f+=Math.max(0,Math.min(n-last,50))/1000;last=n;draw(f);id=requestAnimationFrame(tick)};
  const go=()=>{if(on&&vis&&!id){last=performance.now();id=requestAnimationFrame(tick)}};
  const bt=document.createElement('button');bt.type='button';bt.className='mv';
  const lab=()=>{bt.setAttribute('aria-label',on?'배경 움직임 멈추기':'배경 움직임 재생');bt.innerHTML=on?'<svg viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M5 3l8 5-8 5z"/></svg>재생';bt.classList.toggle('w',!on)};
  bt.onclick=()=>{on=!on;lab();go()};lab();
  const nar=matchMedia('(max-width:640px)'),place=()=>(nar.matches?pic:document.querySelector('.hero .btns')).append(bt);place();nar.addEventListener('change',place);
+ plate=document.createElement('canvas');plate.width=W;plate.height=H;plate.getContext('2d').drawImage(base,0,0,W,H);c.drawImage(plate,0,0);
  draw(f);base.after(cv);
  new IntersectionObserver(e=>{vis=e[0].isIntersecting;go()}).observe(pic);go();
  if(window.__t)window.__t.draw=x=>{on=false;f=x;draw(x)};
