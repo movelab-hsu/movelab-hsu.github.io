@@ -80,7 +80,7 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;font-weight:500;white-space:now
 
 <style>
 .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,44px);margin-top:44px}
-.areas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff;margin-bottom:18px}.areas .fit{object-fit:contain;border:1px solid var(--line)}
+.areas img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:#fff;margin:14px 0 16px}.areas .fit{object-fit:contain;border:1px solid var(--line)}
 .ln{display:flex;gap:10px;margin-top:14px}.ln a{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--link);color:#fff}.ln a:hover,.ln a:focus-visible{background:#f07a13}.areas>li{container-type:inline-size}.areas li li{padding:7px 0;border-top:1px solid var(--line);font-size:clamp(13px,5.75cqi,15px)}.areas h4{margin:16px 0 6px;font-size:13px;font-weight:700;color:var(--link)}.areas h4+ul{margin-top:0}.areas ul{margin-top:12px}
 .areas p{font-size:15px;color:var(--mute)}
 @media(max-width:1090px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.areas{grid-template-columns:minmax(0,1fr)}}
@@ -89,14 +89,18 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;font-weight:500;white-space:now
 <h2>연구 분야</h2>
 <p class="lead">수치해석, 유한요소법, AI를 활용한 전자기장 중심의 다중물리계 해석과 설계 최적화, 그리고 시스템 모델링과 디지털 트윈을 이용한 모델 기반 설계 및 제어를 연구합니다.</p>
 <ul class="areas">
-<li><img src="img/targets-card-v8.svg" alt="승용차, 조향 장치, 공기 압축기, 휴머노이드와 로봇개, AMR, 드론, 로터세일을 단 선박, 인버터, 송전탑에 연결된 변압기 그림">
-<h3><a href="#research-target">연구 대상</a></h3><p>Research target</p><h4>연구 장치</h4><ul><li>고효율 모터 및 액추에이터</li><li>전자기 응용 장치 (변압기, 자기베어링 등)</li></ul><h4>적용 분야</h4><ul><li>차량 전동화 (구동, 조향, 제동, 열관리 등)</li><li>미래 모빌리티 (로봇, AMR, 드론, 선박 등)</li><li>전력변환 (인버터, 컨버터, 계통 등)</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
-<li><img src="img/ai-card-v5.svg" alt="해석 데이터와 운전 신호를 신경망에 넣어 다중물리와 상태를 예측하고 새로운 모터로 넓히는 그림">
-<h3><a href="#research-ai">AI 기반 해석</a></h3><p>AI-based analysis</p><ul><li>PINN 기반 다중물리 예측</li><li>Transformer 기반 시계열 예측</li><li>전이학습 기반 소량 데이터 학습</li><li>앙상블 기반 예측 신뢰성 향상</li><li>대리모델 기반 최적 설계</li><li>Physical AI용 전동기 모델</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
-<li><img src="img/physics-card-v9.svg" alt="측정한 자성과 인버터 전류 고조파를 넣어 해석한 모터의 전자기장, 열, 진동, 응력 그림">
-<h3><a href="#research-physics">다중물리 해석 및 설계</a></h3><p>Multi-physics analysis &amp; design</p><ul><li>기계적 응력 해석</li><li>소음 및 진동 해석</li><li>열 해석</li><li>자성재료 측정 및 모델링</li><li>인버터 연계 해석 및 평가</li><li>소음, 온도, 응력 저감 설계</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
-<li><img src="img/powertrain-card-v7.svg" alt="전기차 파워트레인과 주행 사이클, 모터 효율맵, 디지털 트윈 그림">
-<h3><a href="#research-model">모델 기반 설계</a></h3><p>Model-based design</p><ul><li>모터 효율맵 및 손실 모델링</li><li>차량 시스템 모델링 (EV, HEV, FCEV)</li><li>파워트레인 구성 및 용량 최적화</li><li>차량 요구 성능 기반 모터 설계</li><li>제어 및 설계 통합 최적화</li><li>디지털 트윈 기반 가상 검증</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-target">연구 대상</a></h3><p>Research target</p>
+<img src="img/targets-card-v8.svg" alt="승용차, 조향 장치, 공기 압축기, 휴머노이드와 로봇개, AMR, 드론, 로터세일을 단 선박, 인버터, 송전탑에 연결된 변압기 그림">
+<h4>연구 장치</h4><ul><li>고효율 모터 및 액추에이터</li><li>전자기 응용 장치 (변압기, 자기베어링 등)</li></ul><h4>적용 분야</h4><ul><li>차량 전동화 (구동, 조향, 제동, 열관리 등)</li><li>미래 모빌리티 (로봇, AMR, 드론, 선박 등)</li><li>전력변환 (인버터, 컨버터, 계통 등)</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-ai">AI 기반 해석</a></h3><p>AI-based analysis</p>
+<img src="img/ai-card-v5.svg" alt="해석 데이터와 운전 신호를 신경망에 넣어 다중물리와 상태를 예측하고 새로운 모터로 넓히는 그림">
+<ul><li>PINN 기반 다중물리 예측</li><li>Transformer 기반 시계열 예측</li><li>전이학습 기반 소량 데이터 학습</li><li>앙상블 기반 예측 신뢰성 향상</li><li>대리모델 기반 최적 설계</li><li>Physical AI용 전동기 모델</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-physics">다중물리 해석 및 설계</a></h3><p>Multi-physics analysis &amp; design</p>
+<img src="img/physics-card-v9.svg" alt="측정한 자성과 인버터 전류 고조파를 넣어 해석한 모터의 전자기장, 열, 진동, 응력 그림">
+<ul><li>기계적 응력 해석</li><li>소음 및 진동 해석</li><li>열 해석</li><li>자성재료 측정 및 모델링</li><li>인버터 연계 해석 및 평가</li><li>소음, 온도, 응력 저감 설계</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-model">모델 기반 설계</a></h3><p>Model-based design</p>
+<img src="img/powertrain-card-v7.svg" alt="전기차 파워트레인과 주행 사이클, 모터 효율맵, 디지털 트윈 그림">
+<ul><li>모터 효율맵 및 손실 모델링</li><li>차량 시스템 모델링 (EV, HEV, FCEV)</li><li>파워트레인 구성 및 용량 최적화</li><li>차량 요구 성능 기반 모터 설계</li><li>제어 및 설계 통합 최적화</li><li>디지털 트윈 기반 가상 검증</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
 </ul>
 </div></section>
 
@@ -180,14 +184,18 @@ nav a[aria-current]{font-weight:700;color:var(--blue);box-shadow:inset 0 -3px va
 </style>
 <main class="view" id="research" hidden><section class="top"><div class="in"><h1 tabindex="-1">연구</h1><p class="en">Research</p><p class="ld">수치해석, 유한요소법, AI를 활용한 전자기장 중심의 다중물리계 해석과 설계 최적화, 그리고 시스템 모델링과 디지털 트윈을 이용한 모델 기반 설계 및 제어를 연구합니다.</p></div></section>
 <section class="band"><div class="in"><h2>연구 분야</h2><ul class="areas">
-<li><img src="img/targets-card-v8.svg" alt="승용차, 조향 장치, 공기 압축기, 휴머노이드와 로봇개, AMR, 드론, 로터세일을 단 선박, 인버터, 송전탑에 연결된 변압기 그림">
-<h3><a href="#research-target">연구 대상</a></h3><p>Research target</p><h4>연구 장치</h4><ul><li>고효율 모터 및 액추에이터</li><li>전자기 응용 장치 (변압기, 자기베어링 등)</li></ul><h4>적용 분야</h4><ul><li>차량 전동화 (구동, 조향, 제동, 열관리 등)</li><li>미래 모빌리티 (로봇, AMR, 드론, 선박 등)</li><li>전력변환 (인버터, 컨버터, 계통 등)</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
-<li><img src="img/ai-card-v5.svg" alt="해석 데이터와 운전 신호를 신경망에 넣어 다중물리와 상태를 예측하고 새로운 모터로 넓히는 그림">
-<h3><a href="#research-ai">AI 기반 해석</a></h3><p>AI-based analysis</p><ul><li>PINN 기반 다중물리 예측</li><li>Transformer 기반 시계열 예측</li><li>전이학습 기반 소량 데이터 학습</li><li>앙상블 기반 예측 신뢰성 향상</li><li>대리모델 기반 최적 설계</li><li>Physical AI용 전동기 모델</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
-<li><img src="img/physics-card-v9.svg" alt="측정한 자성과 인버터 전류 고조파를 넣어 해석한 모터의 전자기장, 열, 진동, 응력 그림">
-<h3><a href="#research-physics">다중물리 해석 및 설계</a></h3><p>Multi-physics analysis &amp; design</p><ul><li>기계적 응력 해석</li><li>소음 및 진동 해석</li><li>열 해석</li><li>자성재료 측정 및 모델링</li><li>인버터 연계 해석 및 평가</li><li>소음, 온도, 응력 저감 설계</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
-<li><img src="img/powertrain-card-v7.svg" alt="전기차 파워트레인과 주행 사이클, 모터 효율맵, 디지털 트윈 그림">
-<h3><a href="#research-model">모델 기반 설계</a></h3><p>Model-based design</p><ul><li>모터 효율맵 및 손실 모델링</li><li>차량 시스템 모델링 (EV, HEV, FCEV)</li><li>파워트레인 구성 및 용량 최적화</li><li>차량 요구 성능 기반 모터 설계</li><li>제어 및 설계 통합 최적화</li><li>디지털 트윈 기반 가상 검증</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-target">연구 대상</a></h3><p>Research target</p>
+<img src="img/targets-card-v8.svg" alt="승용차, 조향 장치, 공기 압축기, 휴머노이드와 로봇개, AMR, 드론, 로터세일을 단 선박, 인버터, 송전탑에 연결된 변압기 그림">
+<h4>연구 장치</h4><ul><li>고효율 모터 및 액추에이터</li><li>전자기 응용 장치 (변압기, 자기베어링 등)</li></ul><h4>적용 분야</h4><ul><li>차량 전동화 (구동, 조향, 제동, 열관리 등)</li><li>미래 모빌리티 (로봇, AMR, 드론, 선박 등)</li><li>전력변환 (인버터, 컨버터, 계통 등)</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-ai">AI 기반 해석</a></h3><p>AI-based analysis</p>
+<img src="img/ai-card-v5.svg" alt="해석 데이터와 운전 신호를 신경망에 넣어 다중물리와 상태를 예측하고 새로운 모터로 넓히는 그림">
+<ul><li>PINN 기반 다중물리 예측</li><li>Transformer 기반 시계열 예측</li><li>전이학습 기반 소량 데이터 학습</li><li>앙상블 기반 예측 신뢰성 향상</li><li>대리모델 기반 최적 설계</li><li>Physical AI용 전동기 모델</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-physics">다중물리 해석 및 설계</a></h3><p>Multi-physics analysis &amp; design</p>
+<img src="img/physics-card-v9.svg" alt="측정한 자성과 인버터 전류 고조파를 넣어 해석한 모터의 전자기장, 열, 진동, 응력 그림">
+<ul><li>기계적 응력 해석</li><li>소음 및 진동 해석</li><li>열 해석</li><li>자성재료 측정 및 모델링</li><li>인버터 연계 해석 및 평가</li><li>소음, 온도, 응력 저감 설계</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
+<li><h3><a href="#research-model">모델 기반 설계</a></h3><p>Model-based design</p>
+<img src="img/powertrain-card-v7.svg" alt="전기차 파워트레인과 주행 사이클, 모터 효율맵, 디지털 트윈 그림">
+<ul><li>모터 효율맵 및 손실 모델링</li><li>차량 시스템 모델링 (EV, HEV, FCEV)</li><li>파워트레인 구성 및 용량 최적화</li><li>차량 요구 성능 기반 모터 설계</li><li>제어 및 설계 통합 최적화</li><li>디지털 트윈 기반 가상 검증</li></ul><span class="go" aria-hidden="true">자세히 보기 →</span></li>
 </ul>
 </div></section></main>
 
