@@ -62,8 +62,7 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;font-weight:500;white-space:now
 @media(max-width:640px){.pic{margin-top:-28px}.pic img{aspect-ratio:1.87/1;object-position:54% 50%}}
 /* 높이가 낮은 노트북: 그림을 조금 올려 로봇 발끝까지 첫 화면에 들어오게 */
 @media(min-width:1100px) and (max-height:820px){.hero .txt{padding-top:28px}.pic{margin-top:-21vw}}
-.pic canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-@media(max-width:640px){.pic canvas{object-position:54% 50%}}
+.fx{position:absolute;inset:0;overflow:hidden}.fx canvas{position:absolute;display:block}
 .mv{width:48px;height:48px;border-radius:50%;border:1px solid #ffffffb0;background:#0b3a68b0;cursor:pointer;display:grid;place-items:center}.mv.w{width:auto;padding:0 20px 0 16px;border-radius:24px;grid-auto-flow:column;gap:8px;color:#fff;font:600 16px/1 inherit;font-family:inherit}.pic .mv{position:absolute;z-index:2;right:16px;bottom:16px}.mv svg{width:18px;height:18px;fill:#fff}
 @media(max-width:640px){.pic .mv,.pic .mv.w{top:34px;bottom:auto;right:12px;width:44px;height:44px;padding:0;gap:0;font-size:0;border-radius:50%}}
 </style>
@@ -418,6 +417,6 @@ const t=document.createElement('script');t.async=true;t.src='https://www.googlet
 addEventListener('hashchange',()=>{at();gtag('event','page_view')});$('ganote').hidden=false}
 }
 </script>
-<script src="hero-light.js" defer></script>
+<script src="hero-light-v2.js" defer></script>
 </body>
 </html>
