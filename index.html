@@ -408,10 +408,12 @@ for(const v of[0,-.005,-.01,-.015,-.02,.005,.01,-.025,-.03,.015,.02,-.035,-.04])
 const ok=best[0]<.32;c.letterSpacing=ok?best[1]+'em':'';c.wordBreak=ok?'keep-all':'';c.textAlign='';p.dataset.fit=ok?'word':'char'});
 let fw=0;const refit=()=>{if(innerWidth!=fw){fw=innerWidth;fit()}};fit();fw=innerWidth;document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',refit);addEventListener('hashchange',fit);
 // 구글 애널리틱스: data.js의 GA에 측정 ID를 넣으면 켜진다. 메뉴마다 한 번씩 방문으로 기록한다.
-if(GA){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA,{send_page_view:false});
+if(GA){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};
+// 첫 화면은 구글 태그가 스스로 기록하므로 주소만 알려 주고, 메뉴를 옮길 때만 직접 기록한다 (두 번 세지 않게)
+const at=()=>gtag('set',{page_title:document.title,page_location:location.origin+location.pathname+(views.some(v=>'#'+v.id==location.hash)?location.hash.slice(1):'')});
+at();gtag('js',new Date());gtag('config',GA);
 const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA;document.head.append(t);
-const hit=()=>gtag('event','page_view',{page_title:document.title,page_location:location.origin+location.pathname+(views.some(v=>'#'+v.id==location.hash)?location.hash.slice(1):'')});
-addEventListener('hashchange',hit);hit();$('ganote').hidden=false}
+addEventListener('hashchange',()=>{at();gtag('event','page_view')});$('ganote').hidden=false}
 }
 </script>
 <script src="hero-motion.js" defer></script>
