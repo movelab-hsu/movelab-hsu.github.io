@@ -1,8 +1,8 @@
-// 첫 화면 빛: 그림(hero-v3.jpg)은 그대로 두고 그 위에서 모터가 돌고, 전류와 배터리 빛이 흐른다.
+// 첫 화면 빛: 그림(hero-v3.jpg)은 그대로 두고 그 위에서 모터 축이 돌고, 전류와 배터리 빛이 흐른다.
 // 불러오지 못하면 움직이지 않는 그림이 그대로 보인다. 좌표는 그림 크기(1774 x 887) 기준이다.
 (()=>{
 const pic=document.querySelector('.pic');if(!pic)return;
-const W=1774,H=887,TAU=Math.PI*2,base=pic.querySelector('img'),wind=new Image();
+const W=1774,H=887,TAU=Math.PI*2,base=pic.querySelector('img');
 let c=null; // 지금 그리는 조각
 // 빛 번짐은 색마다 한 번만 그려 두고 크기와 밝기만 바꿔 찍는다 (매번 새로 만들면 느리다)
 const SP={},sprite=col=>SP[col]||(SP[col]=(()=>{const k=document.createElement('canvas'),x=k.getContext('2d');k.width=k.height=128;const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,`rgba(${col},1)`);g.addColorStop(.35,`rgba(${col},.42)`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(0,0,128,128);return k})());
@@ -28,16 +28,17 @@ const quad=(f,g,a,b)=>{c.beginPath();for(let i=0;i<=4;i++)c.lineTo(...f(a+(b-a)*
 const slots=(f,g,n,th,wd,dark,lite)=>{for(let i=0;i<n;i++){const p=((i/n*TAU+th)%TAU+TAU)%TAU;if(p>=Math.PI)continue;const s=Math.sin(p),e=Math.min(1,s*3);if(s<.06)continue;
  if(dark){c.fillStyle=`rgba(${dark},${.85*e})`;quad(f,g,p-wd,p+wd)}
  c.fillStyle=`rgba(${lite},${(.35+.6*s)*e})`;quad(f,g,p+wd*1.25,p+wd*2.5)}};
-// 돌아가는 자기장: 밝은 띠 세 개가 돈다
-const field=(f,g,th,col,a)=>{for(let i=0;i<4;i++){const p0=((i/4*TAU+th)%TAU+TAU)%TAU;for(let k=-5;k<=5;k++){const p=p0+k*.07;if(p<=0.05||p>=Math.PI-.05)continue;c.fillStyle=`rgba(${col},${a*(1-Math.abs(k)/6)*Math.min(1,Math.sin(p)*2)})`;quad(f,g,p-.036,p+.036)}}};
+// 고정자 권선: 자리는 그대로, U V W 상이 차례로 밝아진다 (4극, 상대 6개가 보인다)
+const phases=(f,g,th,col,a)=>{for(let k=0;k<6;k++){const v=.5+.5*Math.cos(k*Math.PI/3-2*th),e=a*v*v;if(e<.01)continue;for(let i=0;i<6;i++){const p=(k+(i+.5)/6)*Math.PI/6;c.fillStyle=`rgba(${col},${e*(i==0||i==5?.45:1)*Math.min(1,Math.sin(p)*2.2)})`;quad(f,g,p-.0436,p+.0436)}}};
 const beat=(f,d)=>{const x=((f*.42-d)%1+1)%1;return Math.exp(-x*6)*Math.min(1,x*18)};
 const spin=f=>f*1.8,pulse=f=>.5+.5*Math.sin(f*2.1);
 const lit=()=>{c.globalCompositeOperation='lighter'};
 const battery=f=>{lit();c.save();c.beginPath();CELL.forEach(p=>c.lineTo(...p));c.closePath();c.clip();
  for(let i=0;i<2;i++){const u=(f*.34+i*.5)%1,x=430+u*860,g=c.createLinearGradient(x-150,0,x+34,30),a=.62*Math.min(1,(1-u)*5);g.addColorStop(0,'rgba(20,120,255,0)');g.addColorStop(.8,`rgba(50,170,255,${a})`);g.addColorStop(.93,`rgba(150,225,255,${a})`);g.addColorStop(1,'rgba(120,220,255,0)');c.fillStyle=g;c.fillRect(500,360,640,100)}c.restore()};
 const drive=f=>{const th=spin(f),pu=pulse(f);
- c.drawImage(wind,1005,480);slots(A1,A2,26,th,.052,'22,12,10','255,176,112');slots(S1,S2,7,th,.13,'20,30,46','225,238,255');
- battery(f);field(A1,R2,th,'255,120,30',.34);glow(1056,545,92,'255,120,30',.34+.16*pu,.72);glow(1060,540,40,'255,190,110',.26+.14*pu,.6);
+ // 권선(헤어핀)은 고정자라 절대 돌리지 않는다. 도는 것은 축뿐이다
+ slots(S1,S2,7,th,.13,'20,30,46','225,238,255');
+ battery(f);phases(A1,A2,th,'255,165,80',.62);phases(A2,R2,th,'255,120,30',.30);glow(1056,545,92,'255,120,30',.34+.16*pu,.72);glow(1060,540,40,'255,190,110',.26+.14*pu,.6);
  // 고전압 케이블을 지나 모터로 가는 전류
  for(let i=0;i<3;i++){const u=(f*.55+i/3)%1;HV.forEach((t,j)=>{const v=(u+j*.16)%1,p=t.at(v),a=Math.sin(v*Math.PI);flow(t,v,.22,5,'255,205,130',.8);glow(p[0],p[1],15,'255,215,150',.85*a)});
   const w=(f*.8+i/3)%1,q=FEED.at(w);glow(q[0],q[1],11,'255,170,80',.6*Math.sin(w*Math.PI))}};
@@ -45,7 +46,7 @@ const front=f=>{lit();const pu=pulse(f);flow(BAR,(f*.30)%1.25,.24,5,'190,235,255
 const floor=f=>{lit();const pu=pulse(f);glow(1070,714,66,'255,120,40',.12+.08*pu,.3);glow(906,720,60,'255,120,40',.08+.05*pu,.25)};
 // 로봇: 귀, 팔꿈치, 무릎, 발목 순서로 전류가 내려간다
 const head=f=>{lit();glow(1316,265,48,'80,200,255',.12+.5*beat(f,0));glow(1248,306,60,'60,180,255',.12+.06*pulse(f))};
-const knee=f=>{lit();const th=spin(f),kb=beat(f,.36);glow(1324,513,34,'90,200,255',.12+.7*beat(f,.18));field(K1,K2,-th*.9,'255,140,50',.75);
+const knee=f=>{lit();const th=spin(f),kb=beat(f,.36);glow(1324,513,34,'90,200,255',.12+.7*beat(f,.18));phases(K1,K2,-th*.9,'255,140,50',.8);
  c.lineCap='round';for(let i=0;i<2;i++){const a0=th*1.2+i*Math.PI;for(let k=0;k<10;k++){c.strokeStyle=`rgba(255,${170+k*7},${90+k*12},${.09*k})`;c.lineWidth=3.2;c.beginPath();c.ellipse(1361,553,10.5,12,0,a0+k*.11,a0+(k+1)*.11);c.stroke()}}
  glow(1361,553,44,'255,130,40',.30+.45*kb);glow(1444,556,48,'255,130,40',.26+.40*kb,.7);
  // 무릎 모터의 전류 불꽃
@@ -68,8 +69,7 @@ const fit=()=>{const r=base.getBoundingClientRect(),D=devicePixelRatio||1,key=[r
 let turn=0;
 function draw(f,all){PART.forEach(([,,,,every,fn],i)=>{if(!all&&(turn+i)%every)return;const T=TILE[i];c=T.x;c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.globalCompositeOperation='source-over';c.drawImage(T.b,0,0);c.setTransform(S,0,0,S,-T.ox,-T.oy);fn(f)});turn++}
 const ready=i=>i.complete&&i.naturalWidth?Promise.resolve():new Promise((ok,no)=>{i.onload=ok;i.onerror=no});
-wind.src='img/winding.webp';
-Promise.all([ready(base),ready(wind)]).then(()=>{
+ready(base).then(()=>{
  // 기기에서 애니메이션을 꺼 두었으면 멈춘 채 시작한다. 재생이나 멈춤을 누르면 그 선택을 기억한다
  let on=!matchMedia('(prefers-reduced-motion:reduce)').matches;try{const m=localStorage.getItem('heroMotion');if(m)on=m=='on'}catch(e){}
  let vis=true,id=0,last=0,f=1.2;
