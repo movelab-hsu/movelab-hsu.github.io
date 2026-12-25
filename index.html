@@ -314,6 +314,8 @@ nav a[aria-current]{font-weight:700;color:var(--blue);box-shadow:inset 0 -3px va
 <h2 style="margin-top:64px">대표 과제</h2><ul class="pj" data-proj="수소 연료전지 시스템|전동화시스템 통합 효율|선박용 전기추진시스템"></ul></div></section>
 <div class="nx" role="navigation" aria-label="다른 연구 분야"><a href="#research-physics"><small>이전 분야</small>다중물리 해석 및 설계</a><a href="#research-target"><small>다음 분야</small>연구 대상</a></div>
 </main>
+<main class="view" id="privacy" hidden><section class="top"><div class="in"><h1 tabindex="-1">개인정보 안내</h1><p class="ld">이 홈페이지는 방문 통계를 내기 위해 Google Analytics를 사용합니다.</p></div></section>
+<section class="band"><div class="in"><p>방문 통계를 내는 과정에서 브라우저에 쿠키가 저장되고, 본 페이지와 접속 지역, 기기 종류 같은 정보가 구글로 전송됩니다. 이름이나 연락처는 수집하지 않습니다.</p><p style="margin-top:14px">국가별 방문자 수를 보여 주는 Flag Counter도 사용합니다.</p><p style="margin-top:14px">구글이 정보를 처리하는 방식은 <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noopener">Google 안내 페이지</a>에서 볼 수 있습니다. 통계에 기록되기를 원하지 않으면 <a href="https://tools.google.com/dlpage/gaoptout?hl=ko" target="_blank" rel="noopener">Google 애널리틱스 차단 브라우저 부가기능</a>을 설치하면 됩니다.</p></div></section></main>
 <main class="view" id="email-policy" hidden><section class="top"><div class="in"><h1 tabindex="-1">이메일주소 무단수집거부</h1><p class="ld">이 홈페이지에 있는 이메일 주소를 프로그램으로 모으는 것을 거부합니다.</p></div></section>
 <section class="band"><div class="in"><p>MOVE Lab.은 이 홈페이지에 게시된 이메일 주소를 전자우편 수집 프로그램이나 그 밖의 기술적 장치로 무단 수집하는 것을 거부합니다.</p>
 <p style="margin-top:14px">「정보통신망 이용촉진 및 정보보호 등에 관한 법률」 제50조제5항은 광고성 정보를 보낼 목적으로 전화번호나 전자우편주소를 자동으로 등록하는 행위를 금지하며, 이를 위반하면 같은 법에 따라 처벌받을 수 있습니다.</p>
@@ -325,7 +327,7 @@ nav a[aria-current]{font-weight:700;color:var(--blue);box-shadow:inset 0 -3px va
 footer{background:#07365f;color:#e2eefa}footer a{color:#fff}footer .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px clamp(28px,6vw,96px)}footer h2{color:#fff}footer p{margin-top:8px}
 @media(max-width:900px){footer .in{grid-template-columns:minmax(0,1fr)}}
 footer .fc .hsu img{width:108px}
-#email-policy .band p{max-width:52em}
+#email-policy .band p,#privacy .band p{max-width:52em}
 footer .cr{margin-top:16px;font-size:14px}
 /* 폰: 연구실 영문 이름이 첫 줄에 한 번에 들어가게 자간을 좁힌다. 폭 360px 미만은 두 줄 */
 @media(max-width:440px){footer .cr{font-size:clamp(13px,3.45vw,14px);letter-spacing:-.015em}footer .nm1{letter-spacing:-.03em}}@media(min-width:360px){footer .nm1{white-space:nowrap}}
@@ -343,9 +345,9 @@ footer .fc{grid-column:1/-1;border-top:1px solid #2b5a86;padding-top:24px;displa
 </style>
 <footer class="band" id="foot"><div class="in">
 <div><h2><a href="#contact" style="text-decoration:none">연락처</a></h2><p style="margin-top:20px">서울특별시 성북구 삼선교로16길 116<br>한성대학교 연구관 708호</p><p><a href="https://map.naver.com/p/search/한성대학교%20연구관">네이버 지도에서 보기</a></p></div>
-<div><p>전화 <a href="tel:02-760-4104">02-760-4104</a></p><p>이메일 <a data-m="dongmin">dongmin 골뱅이 hansung.ac.kr</a></p><img src="img/logo-white-v10.svg" alt="MOVE LAB" style="display:block;width:min(340px,100%);margin-top:28px"><p class="cr"><span class="nm1">MOVE Lab. (Mobility and Vehicle Electrification Laboratory)</span><br>Department of Future Mobility, Hansung University<br>© 2026 MOVE Lab.</p><p style="font-size:14px"><a href="#email-policy">이메일주소 무단수집거부</a></p></div>
+<div><p>전화 <a href="tel:02-760-4104">02-760-4104</a></p><p>이메일 <a data-m="dongmin">dongmin 골뱅이 hansung.ac.kr</a></p><img src="img/logo-white-v10.svg" alt="MOVE LAB" style="display:block;width:min(340px,100%);margin-top:28px"><p class="cr"><span class="nm1">MOVE Lab. (Mobility and Vehicle Electrification Laboratory)</span><br>Department of Future Mobility, Hansung University<br>© 2026 MOVE Lab.</p><p style="font-size:14px"><a href="#email-policy">이메일주소 무단수집거부</a><span id="ganote" hidden style="margin-left:16px"><a href="#privacy">개인정보 안내</a></span></p></div>
 <!-- 방문자 국기 카운터: 기존 구글 사이트와 같은 번호(Ngas)라 숫자가 이어진다. 그림을 못 불러오면 글자 링크만 남는다. -->
-<div class="fc"><a class="hsu" href="https://www.hansung.ac.kr" target="_blank" rel="noopener"><img src="img/hsu-white.png" width="368" height="304" alt="한성대학교 홈페이지"></a><a href="https://info.flagcounter.com/Ngas" target="_blank" rel="noopener"><img src="https://s01.flagcounter.com/count/Ngas/bg_07365F/txt_E2EEFA/border_07365F/columns_8/maxflags_8/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="국가별 방문자 수" onerror="this.replaceWith('국가별 방문자 보기')"></a><p id="ganote" hidden style="font-size:14px">방문 통계를 위해 Google Analytics를 사용합니다.</p></div>
+<div class="fc"><a class="hsu" href="https://www.hansung.ac.kr" target="_blank" rel="noopener"><img src="img/hsu-white.png" width="368" height="304" alt="한성대학교 홈페이지"></a><a href="https://info.flagcounter.com/Ngas" target="_blank" rel="noopener"><img src="https://s01.flagcounter.com/count/Ngas/bg_07365F/txt_E2EEFA/border_07365F/columns_8/maxflags_8/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="국가별 방문자 수" onerror="this.replaceWith('국가별 방문자 보기')"></a></div>
 </div></footer>
 
 <script src="data.js"></script>
