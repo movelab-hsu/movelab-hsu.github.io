@@ -65,9 +65,11 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;font-weight:500;white-space:now
 .btns{margin-top:calc(1.2*var(--u));gap:calc(.8*var(--u))}.btns .btn{min-height:max(40px,calc(3.35*var(--u)));padding:0 calc(1.55*var(--u));font-size:max(14px,calc(1.12*var(--u)));text-shadow:none;font-family:inherit}}
 /* 넓은 화면: 커서를 움직이면 아래에 내용이 더 있다는 투명한 흰색 표시가 나타났다가 사라진다 */
 .down{display:none}
-@media(min-width:1100px){.down{position:absolute;z-index:2;left:50%;bottom:10px;transform:translate(-50%,8px);display:block;width:80px;height:104px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transition:opacity .7s,transform .7s}.down.on,.down:hover,.down:focus-visible{opacity:.78;transform:translate(-50%,0);transition-duration:.3s}.down:hover{opacity:1}
+@media(min-width:1100px){.down{position:absolute;z-index:2;left:50%;bottom:10px;transform:translate(-50%,8px);display:block;width:80px;height:104px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transition:opacity .12s,transform 0s .12s}.down.on,.down:focus-visible{opacity:.8;transform:translate(-50%,0);transition:opacity .6s ease-out,transform .6s ease-out}
 .down svg{display:block;width:52px;height:96px;margin:auto;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px #06182fcc)}.down .wh{stroke-width:3}
 @media(prefers-reduced-motion:no-preference){.down .wh{animation:wh 1.7s ease-in-out infinite}.down .c1,.down .c2{animation:cv 1.7s ease-in-out infinite}.down .c2{animation-delay:.22s}.hero:has(.mv.w) .down *{animation:none}}}
+/* 기기에서 애니메이션을 꺼 두어도 밝기 전환은 남긴다. 위치는 움직이지 않는다 */
+@media(min-width:1100px) and (prefers-reduced-motion:reduce){.hero .down{transform:translate(-50%,0);transition:opacity .12s!important}.hero .down.on,.hero .down:focus-visible{transition:opacity .6s ease-out!important}}
 @keyframes wh{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}75%,100%{transform:translateY(11px);opacity:0}}
 @keyframes cv{0%,100%{opacity:.25}45%{opacity:1}}
 .fx{position:absolute;inset:0;overflow:hidden}.fx canvas{position:absolute;display:block}
@@ -427,9 +429,9 @@ addEventListener('hashchange',()=>{at();gtag('event','page_view')});$('ganote').
 </script>
 <script src="hero-light-v4.js" defer></script>
 <script>
-// 첫 화면에서 커서를 움직이면 스크롤 표시를 보여 주고, 멈추면 잠시 뒤 감춘다. 처음 열었을 때도 한 번 보여 준다
+// 첫 화면에서 커서를 움직이면 스크롤 표시를 보여 주고, 멈추면 바로 감춘다. 처음 열었을 때도 한 번 보여 준다
 (()=>{const h=document.querySelector('.hero'),d=h.querySelector('.down');let t;const show=ms=>{d.classList.add('on');clearTimeout(t);t=setTimeout(()=>d.classList.remove('on'),ms)};
-h.addEventListener('pointermove',e=>{if(e.pointerType!='touch')show(1800)});h.addEventListener('pointerleave',()=>show(400));setTimeout(()=>show(3000),900)})();
+h.addEventListener('pointermove',e=>{if(e.pointerType!='touch')show(350)});h.addEventListener('pointerleave',()=>show(0));setTimeout(()=>show(2600),900)})();
 </script>
 </body>
 </html>
