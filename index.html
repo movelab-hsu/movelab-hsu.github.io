@@ -7,7 +7,7 @@
 <meta property="og:title" content="MOVE Lab. | 한성대학교 모빌리티 및 차량 전동화 연구실"><meta property="og:description" content="한성대학교 미래모빌리티학과 MOVE Lab.(모빌리티 및 차량 전동화 연구실). 모터, 액추에이터, 전력기기 등 전자기 에너지 변환 장치를 해석하고 설계하고 구동합니다."><meta property="og:type" content="website">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="img/icon-v2.svg"><link rel="icon" type="image/png" sizes="32x32" href="img/icon-v2-32.png"><link rel="apple-touch-icon" href="img/icon-v2-180.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Sans+KR:wght@500;600;700&family=Open+Sans:wght@500;600;700;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a28);--ink:light-dark(#10202f,#e9f0f6);--mute:light-dark(#4b5d6e,#a3b5c5);--line:light-dark(#cfdae4,#2a3f53);--blue:#0b4f8a;--link:light-dark(#0b4f8a,#86bff0);--tint:light-dark(#e3eef8,#12283c);--cu:#e08a4a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -56,15 +56,16 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;font-weight:500;white-space:now
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:4px;text-decoration:none;font-weight:600;background:#fff;color:var(--blue)}
 .btn.o{background:#0b3a68b0;color:#fff;border:1px solid #ffffffb0}
-.pic{position:relative;margin-top:-17vw}.pic img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 40%}
-.pic::after{content:"";position:absolute;inset:0;background:linear-gradient(#0a2447 0,#0a2447b0 14%,#0a244700 40%)}
+.pic{position:relative}.pic img{display:block;width:100%;height:auto;aspect-ratio:1.94/1;object-fit:cover;object-position:50% 0%}
 /* 폰: 차 앞범퍼부터 로봇 발끝까지 항상 들어오게, 양옆 빈 배경만 조금 자른다 */
-@media(max-width:640px){.pic{margin-top:-28px}.pic img{aspect-ratio:1.87/1;object-position:54% 50%}}
-/* 높이가 낮은 노트북: 그림을 조금 올려 로봇 발끝까지 첫 화면에 들어오게 */
-@media(min-width:1100px) and (max-height:820px){.hero .txt{padding-top:28px}.pic{margin-top:-21vw}}
+@media(max-width:1099px){.pic{margin-top:24px}.pic img{aspect-ratio:1672/941}}
+/* 넓은 화면: 글자를 그림 속 화면 안에 넣는다. 화면과 같은 기울기와 글자 모양, 빛 번짐. 크기는 폭에 비례한다 */
+@media(min-width:1100px){.hero{position:relative}.hero .txt{position:absolute;left:10.6vw;top:3.5vw;width:38vw;padding:0;transform-origin:0 27.4vw;transform:perspective(72vw) rotateY(20deg);font-family:"Open Sans","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;color:#f4fbff;text-shadow:0 0 .12vw #cfeaff90,0 0 .7vw #3fa9ffb0}.hero .txt .in{max-width:none;padding:0;margin:0}
+.hero .aff{font-size:1.4vw;font-weight:500;margin:0 0 .3vw}.hero h1{font-size:3.1vw;letter-spacing:-.03em;white-space:nowrap}.hero p.ds{font-size:1.3vw;font-weight:500;margin-top:.9vw;line-height:1.6}.hero .ds span{display:block}.hero p.en{font-size:1.16vw;font-weight:600;margin-top:.5vw;white-space:nowrap}.hero .en b{font-weight:800}
+.btns{margin-top:1.2vw;gap:.8vw}.btns .btn{text-shadow:none;font-family:inherit}}
 .fx{position:absolute;inset:0;overflow:hidden}.fx canvas{position:absolute;display:block}
 .mv{width:48px;height:48px;border-radius:50%;border:1px solid #ffffffb0;background:#0b3a68b0;cursor:pointer;display:grid;place-items:center}.mv.w{width:auto;padding:0 20px 0 16px;border-radius:24px;grid-auto-flow:column;gap:8px;color:#fff;font:600 16px/1 inherit;font-family:inherit}.pic .mv{position:absolute;z-index:2;right:16px;bottom:16px}.mv svg{width:18px;height:18px;fill:#fff}
-@media(max-width:640px){.pic .mv,.pic .mv.w{top:34px;bottom:auto;right:12px;width:44px;height:44px;padding:0;gap:0;font-size:0;border-radius:50%}}
+@media(max-width:1099px){.pic .mv,.pic .mv.w{top:10px;bottom:auto;right:12px;width:44px;height:44px;padding:0;gap:0;font-size:0;border-radius:50%}}
 </style>
 <section class="hero" id="top">
 <div class="txt"><div class="in">
@@ -74,7 +75,7 @@ nav{display:flex;gap:4px}nav a{padding:10px 12px;font-weight:500;white-space:now
 <p class="en"><b>MOVE</b> Lab makes all things <b>MOV</b>ing based on <b>E</b>lectrical energy</p>
 <div class="btns"><a class="btn" href="#join">연구실 지원하기</a><a class="btn o" href="#research">연구 분야 보기</a></div>
 </div></div>
-<div class="pic"><img src="img/hero-v3.jpg" width="1774" height="887" alt="휴머노이드 로봇이 무릎을 꿇고 전기차 섀시의 구동 모터를 수리하고 있다"></div>
+<div class="pic"><picture><source media="(max-width:1099px)" srcset="img/hero-v4-s.jpg"><img src="img/hero-v4.jpg" width="1672" height="941" alt="휴머노이드 로봇이 무릎을 꿇고 전기차 섀시의 구동 모터를 점검하고 있고, 뒤쪽 화면에서 헤어핀 권선 모터를 진단하고 있다"></picture></div>
 </section>
 
 <style>
@@ -417,6 +418,6 @@ const t=document.createElement('script');t.async=true;t.src='https://www.googlet
 addEventListener('hashchange',()=>{at();gtag('event','page_view')});$('ganote').hidden=false}
 }
 </script>
-<script src="hero-light-v2.js" defer></script>
+<script src="hero-light-v3.js" defer></script>
 </body>
 </html>
